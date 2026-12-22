@@ -1,0 +1,18 @@
+EZEE S1.39i - Upstream Proxy providers (built and tested here, waiting for your test log)
+
+What changed
+  - CLIProxyAPI (127.0.0.1:8317) and 9router (127.0.0.1:20128) are ready entries under Upstream proxy, using the OpenAI-style chat path and Test.
+  - Model tests no longer count these two as free local models: paid or unknown prices ask for your tick.
+  - Spec row B10 marked have (the summary counts in the spec were not recalculated).
+
+Good to know
+  - Both can route sign-in (subscription) accounts into other apps, which a provider's terms may forbid and can get an account restricted.
+    Using your own API keys behind them avoids that.
+  - A custom entry pointing at another local proxy is still priced as local. S1.39 stays unticked: Cloud Agent remains.
+
+Install (unzip into "C:\EZEE PORTAL")
+  cd "C:\EZEE PORTAL"
+  backend\.venv\Scripts\python.exe apply_s1_39i.py
+  cd backend
+  .venv\Scripts\python.exe -m pytest tests\test_s1_39i_upstream_proxy.py -q
+  .venv\Scripts\python.exe -m pytest -q

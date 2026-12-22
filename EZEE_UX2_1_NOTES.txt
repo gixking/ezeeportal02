@@ -1,0 +1,11 @@
+EZEE UX2.1 overlay: glass design system (tokens, components, typography, motion, responsive rules, Dark and Light). Version stays 0.74.0. No backend change, no migration.
+New: frontend/src/styles/glass.css (glass, lighting, type, motion, layout tokens for Dark and Light; panel, button, input, chip, tabs, dialog; breakpoints 1024/768/480; Reduced Motion, Reduced Transparency and high-contrast rules), frontend/src/shell/Glass.tsx (GlassPanel, GlassButton, GlassInput, GlassChip, GlassTabs, GlassDialog), frontend/src/shell/Glass.test.tsx.
+Changed: frontend/src/main.tsx (one import line for glass.css), docs/development/MASTER_ROADMAP.md (UX2.1 marked DELIVERED, stays unticked until your log).
+Close the portal, extract over EZEE PORTAL, then from the project folder (PowerShell):
+  backend\.venv\Scripts\python.exe apply_ux2_1.py
+  cd frontend
+  npm run build
+  npx vitest run
+  cd ..
+Then look at a few pages in Dark and Light themes, at a narrow window, and with Windows Reduced Motion turned on.
+Still the next item after this: UX1.2 verification on your PC, then UX3.1 navigation regrouping. UX2.1 stays unticked until you confirm.

@@ -1,0 +1,9 @@
+EZEE S1.38b2: web_search tool (needs S1.38b web fetch). Version stays 0.74.0. No migration.
+Run (PowerShell, after closing the portal and unzipping into "C:\EZEE PORTAL")
+  cd "C:\EZEE PORTAL"
+  backend\.venv\Scripts\python.exe apply_s1_38b2.py
+  backend\.venv\Scripts\python.exe -m pytest backend\tests\test_s1_38b_web_search.py backend\tests\test_s1_38b_web_fetch.py -q
+  cd frontend
+  npm run build
+  npx vitest run
+Still not built: the Claude Code alias (G5). S1.38b stays unticked.

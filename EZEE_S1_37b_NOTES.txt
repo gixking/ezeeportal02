@@ -1,0 +1,34 @@
+EZEE S1.37b - Auto-Sync apply step (built and tested in a sandbox, waiting for your test log)
+
+What changed
+  - The "model list has changed" notice has a Review changes button. It shows the difference for each enabled connection
+    with a stored list (up to 20). Nothing is saved until you press Apply for that connection.
+  - Applying removes that connection's share from the notice. The check schedule does not change.
+  - New route: POST /api/v1/providers/{id}/models/auto/review. No migration.
+  - Not built: unattended auto-apply (the S1.37 acceptance text asks for the difference to be shown before saving).
+  - A notice recorded before this update keeps its counts until the next check (press Check now).
+  - Nothing is ticked in the roadmap. Phase 1 (AI1.1 to AI1.6) still waits for your review.
+
+Before you unzip
+  This overlay replaces these files. If you changed any since the handoff ZIP of 2026-12-21 08:20, do not overwrite them:
+    backend\src\ezee_portal\model_panel_tools.py
+    backend\src\ezee_portal\provider_model_sync.py
+    frontend\src\lib\modelPanelTools.ts
+    frontend\src\pages\ProviderModelAuto.tsx
+    frontend\src\pages\ProviderModelAuto.test.tsx
+  New: backend\tests\test_s1_37b_auto_sync_apply.py, apply_s1_37b.py, EZEE_S1_37b_NOTES.txt
+  Patched by the script: frontend\src\i18n\en.ts and fa.ts
+
+Run (PowerShell, after unzipping into "C:\EZEE PORTAL")
+  cd "C:\EZEE PORTAL"
+  backend\.venv\Scripts\python.exe apply_s1_37b.py
+  cd backend
+  .venv\Scripts\python.exe -m pytest tests\test_s1_37b_auto_sync_apply.py tests\test_s1_37_model_panel_tools.py -q
+  .venv\Scripts\python.exe -m pytest -q
+  cd ..\frontend
+  npm test
+  npm run build
+
+Sandbox results (Linux): frontend 1202 passed, build OK. Backend 3392 passed, 42 skipped, 11 failed.
+The same 11 fail without this change: test_s1_39h_local (5), test_s1_39i_upstream_proxy (2), test_s1_39j_cloud_agent (2),
+test_s2_1c_roadmap_changes (1), test_p26a2_e2e_scenarios (1).

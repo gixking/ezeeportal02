@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.pytest_tmp/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# Local config and secrets
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.db
+secrets/
+credentials/
+
+# Runtime data
+runtime/
+storage/
+workspace/
+logs/
+diagnostics_*.txt
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build artifacts
+*.egg-info/
+*.tsbuildinfo
+
+# Generated exports / backups / archives (repo root only; docs/** is never ignored)
+exports/
+backups/
+*.log
+/*.zip
+
+# Test scratch (created by backend/tests/test_core.py at import)
+backend/tests/_test_data/
+
+# Desktop shell (Part 14) build output
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+
+# Part 17t.2: Rust helper build output
+tools/rust/ezee-fw/target/
+
+perf_reports/

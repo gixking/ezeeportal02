@@ -1,0 +1,18 @@
+EZEE S1.38b (web fetch half) - waiting for your test log
+
+What it does
+  - Provider page > Web fetch: off by default, per provider. Turning it on or off is written to the audit log.
+  - While on, tool proposals (Enable restricted tool proposals) include web_fetch. Each URL needs your approval;
+    the dialog shows the full address. Read it: anything in the address is sent to that site.
+  - Public https only, port 443, no redirects, no cookies, portal proxy respected, 1 MB, first 8000 characters.
+  - The result goes back to the model only when you press continue, marked as untrusted page text.
+Not built: web_search (no search backend) and the Claude Code alias (needs an inbound endpoint). S1.38b stays unticked.
+
+Run (PowerShell, after unzipping into "C:\EZEE PORTAL")
+  cd "C:\EZEE PORTAL"
+  backend\.venv\Scripts\python.exe apply_s1_38b.py
+  cd backend
+  .venv\Scripts\python.exe -m pytest -q
+  cd ..\frontend
+  npm test
+  npm run build

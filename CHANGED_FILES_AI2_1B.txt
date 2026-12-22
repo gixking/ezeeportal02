@@ -1,0 +1,15 @@
+Modified by apply_ai2_1b.py:
+- backend/src/ezee_portal/model_registry.py
+- backend/tests/test_ai2_1_model_registry.py
+- docs/user/MODEL_REGISTRY.md
+- docs/development/MASTER_ROADMAP.md
+
+Created by apply_ai2_1b.py:
+- docs/development/reports/AI2_PHASE2_PROGRESS.md
+
+Overlay payload:
+- apply_ai2_1b.py
+- README_AI2_1B.txt
+- CHANGED_FILES_AI2_1B.txt
+
+No migration or version file changes.

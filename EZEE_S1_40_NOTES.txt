@@ -1,0 +1,15 @@
+EZEE S1.40 - Parity check preparation (the check itself is yours; S1.40 stays unticked)
+
+What changed
+  - New docs/development/S1_40_PARITY_CHECKLIST.md with every parity row.
+  - Spec summary counts recalculated. S1.39 ticked, with Devin and Codex Cloud deferred.
+
+Run (unzip into "C:\EZEE PORTAL")
+  cd "C:\EZEE PORTAL"
+  backend\.venv\Scripts\python.exe apply_s1_40.py
+  cd backend
+  .venv\Scripts\python.exe -m pytest -q
+  cd ..\frontend
+  npm test
+  npm run build
+Then start the app, fill the last column of the checklist and send it back with the test output.

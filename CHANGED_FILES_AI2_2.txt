@@ -1,0 +1,16 @@
+AI2.2 W2 overlay — changed files
+
+PATCHED BY apply_ai2_2.py:
+- backend/src/ezee_portal/runtime_adapters.py
+- backend/src/ezee_portal/runtime_routes.py
+- backend/tests/test_ai2_2_runtimes.py
+- docs/development/MASTER_ROADMAP.md
+- docs/development/reports/AI2_PHASE2_PROGRESS.md
+
+ADDED BY ZIP EXTRACTION:
+- backend/tests/test_ai2_2_runtime_contracts.py
+- apply_ai2_2.py
+- README_AI2_2.txt
+- CHANGED_FILES_AI2_2.txt
+
+No shared runtime, migration, configuration, or application entry-point file is shipped whole.

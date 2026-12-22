@@ -1,0 +1,19 @@
+EZEE S1.39j - Cloud Agent: Google Jules (built and tested here, waiting for your test log)
+
+What changed
+  - New agent_adapters.py and a ready Jules entry under Cloud agent. Test lists a connected repository; it starts no task.
+  - Routes under /api/v1/providers/accounts/{id}: GET agent/sources, POST agent (prompt, source, branch),
+    GET agent/{session_id}, POST agent/{session_id}/approve.
+  - Every task waits for plan approval (read the plan on the task's Jules page first). No automatic pull request.
+
+Good to know
+  - Google calls this API experimental (v1alpha). Connect the repository on jules.google and create the key in its Settings.
+  - Not built: Devin (its API was not checked), Codex Cloud (no public API checked), messages, activity list, a frontend panel.
+  - S1.39 stays unticked until your log confirms this and you accept Devin and Codex Cloud as deferred or ask for them.
+
+Install (unzip into "C:\EZEE PORTAL")
+  cd "C:\EZEE PORTAL"
+  backend\.venv\Scripts\python.exe apply_s1_39j.py
+  cd backend
+  .venv\Scripts\python.exe -m pytest tests\test_s1_39j_cloud_agent.py -q
+  .venv\Scripts\python.exe -m pytest -q
